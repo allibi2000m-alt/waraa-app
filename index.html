@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وراء؟ | أسئلة بلا حدود</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090b14;
+  color: #f4f2ff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 25px 18px;
+  background: #101321;
+  border-bottom: 1px solid #292443;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  color: #b99aff;
+}
+
+.logo span {
+  color: white;
+}
+
+header p {
+  color: #9995ad;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 750px;
+  margin: auto;
+  padding: 20px 15px;
+}
+
+h2 {
+  margin: 20px 0;
+  font-size: 21px;
+}
+
+.categories {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+.categories button {
+  background: #17192a;
+  color: #c8c3db;
+  border: 1px solid #34304b;
+  border-radius: 20px;
+  padding: 11px 17px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.categories button.active {
+  background: #7046bb;
+  color: white;
+}
+
+.question {
+  background: #131625;
+  border: 1px solid #302b49;
+  border-radius: 15px;
+  padding: 18px;
+  margin: 15px 0;
+}
+
+.tag {
+  color: #b99aff;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.question h3 {
+  font-size: 19px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.description {
+  color: #aaa6bb;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 17px;
+  flex-wrap: wrap;
+}
+
+.actions button {
+  background: #242039;
+  border: 1px solid #443765;
+  color: #d7c6ff;
+  padding: 9px 13px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.actions button:active {
+  background: #7046bb;
+}
+
+.comments {
+  display: none;
+  margin-top: 18px;
+  border-top: 1px solid #343047;
+  padding-top: 15px;
+}
+
+.comments input {
+  width: 100%;
+  padding: 13px;
+  background: #090b14;
+  border: 1px solid #39334f;
+  color: white;
+  border-radius: 9px;
+  margin: 10px 0;
+}
+
+.comments p {
+  color: #c4bdd8;
+  margin: 10px 0;
+  line-height: 1.7;
+}
+
+.add-box {
+  background: #131625;
+  border: 1px solid #39304f;
+  border-radius: 15px;
+  padding: 18px;
+  margin-top: 25px;
+}
+
+input, textarea, select {
+  font-family: inherit;
+}
+
+.add-box input,
+.add-box textarea,
+.add-box select {
+  width: 100%;
+  background: #090b14;
+  border: 1px solid #39334f;
+  color: white;
+  padding: 13px;
+  margin: 9px 0;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+.add-box textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.main-btn {
+  width: 100%;
+  background: linear-gradient(100deg,#7046bb,#9b61d6);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: #77738d;
+  padding: 35px 10px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">وراء<span>؟</span></div>
+  <p>لا تتوقف عند السؤال... ابحث عمّا وراءه.</p>
+</header>
+
+<div class="container">
+
+  <h2>اكتشف الأسئلة</h2>
+
+  <div class="categories">
+    <button class="active" onclick="filterQuestions('الكل',this)">الكل</button>
+    <button onclick="filterQuestions('الدين',this)">الدين</button>
+    <button onclick="filterQuestions('العلم',this)">العلم</button>
+    <button onclick="filterQuestions('الفلسفة',this)">الفلسفة</button>
+    <button onclick="filterQuestions('التاريخ',this)">التاريخ</button>
+  </div>
+
+  <div id="questions"></div>
+
+  <div class="add-box">
+    <h2>اطرح سؤالاً جديداً</h2>
+
+    <input id="newTitle" placeholder="ما السؤال الذي يشغل تفكيرك؟">
+
+    <textarea id="newDescription"
+    placeholder="اشرح سؤالك أو أضف خلفية عنه..."></textarea>
+
+    <select id="newCategory">
+      <option value="الدين">الدين</option>
+      <option value="العلم">العلم</option>
+      <option value="الفلسفة">الفلسفة</option>
+      <option value="التاريخ">التاريخ</option>
+    </select>
+
+    <button class="main-btn" onclick="addQuestion()">
+      نشر السؤال
+    </button>
+  </div>
+
+</div>
+
+<footer>
+  وراء؟ — المعرفة تبدأ بسؤال.
+  <br><br>
+  منصة للنقاش والبحث عن الحقيقة.
+</footer>
+
+<script>
+
+const initialQuestions = [
+{
+ id:1,
+ category:"العلم",
+ title:"هل يستطيع الإنسان العودة إلى الماضي؟",
+ description:"هل السفر عبر الزمن مستحيل علمياً، أم أن هناك احتمالات لم نفهمها بعد؟",
+ votes:12,
+ comments:[]
+},
+{
+ id:2,
+ category:"الفلسفة",
+ title:"هل الإنسان حر في اختياراته أم أن كل شيء محدد مسبقاً؟",
+ description:"هل نملك إرادة حقيقية أم أن قراراتنا نتيجة أسباب سابقة؟",
+ votes:8,
+ comments:[]
+},
+{
+ id:3,
+ category:"الدين",
+ title:"كيف يميز الإنسان بين الحقيقة والاعتقاد؟",
+ description:"ما دور العقل والدليل والتجربة في الوصول إلى الحقيقة؟",
+ votes:15,
+ comments:[]
+},
+{
+ id:4,
+ category:"التاريخ",
+ title:"هل يكتب المنتصرون التاريخ دائماً؟",
+ description:"كيف نعرف الرواية التاريخية الأقرب إلى الحقيقة؟",
+ votes:6,
+ comments:[]
+}
+];
+
+let questions = JSON.parse(
+ localStorage.getItem("waraaQuestions")
+) || initialQuestions;
+
+let currentFilter = "الكل";
+
+function save() {
+ localStorage.setItem(
+  "waraaQuestions",
+  JSON.stringify(questions)
+ );
+}
+
+function render() {
+ const area = document.getElementById("questions");
+ area.innerHTML = "";
+
+ const filtered = questions.filter(q =>
+  currentFilter === "الكل" ||
+  q.category === currentFilter
+ );
+
+ filtered.forEach(q => {
+  const card = document.createElement("div");
+  card.className = "question";
+
+  card.innerHTML = `
+   <div class="tag">${q.category}</div>
+   <h3></h3>
+   <div class="description"></div>
+   <div class="actions">
+    <button onclick="vote(${q.id})">
+      ▲ تصويت <span>${q.votes}</span>
+    </button>
+    <button onclick="toggleComments(${q.id})">
+      💬 النقاش (${q.comments.length})
+    </button>
+   </div>
+   <div class="comments" id="comments-${q.id}">
+    <div class="comment-list"></div>
+    <input id="comment-${q.id}"
+      placeholder="اكتب رأيك أو تعليقك...">
+    <button onclick="addComment(${q.id})">
+      إرسال التعليق
+    </button>
+   </div>
+  `;
+
+  card.querySelector("h3").textContent = q.title;
+  card.querySelector(".description").textContent =
+    q.description;
+
+  const list = card.querySelector(".comment-list");
+
+  q.comments.forEach(c => {
+   const p = document.createElement("p");
+   p.textContent = "• " + c;
+   list.appendChild(p);
+  });
+
+  area.appendChild(card);
+ });
+}
+
+function filterQuestions(category,button) {
+ currentFilter = category;
+
+ document.querySelectorAll(".categories button")
+ .forEach(b => b.classList.remove("active"));
+
+ button.classList.add("active");
+
+ render();
+}
+
+function vote(id) {
+ const q = questions.find(q => q.id === id);
+ q.votes++;
+ save();
+ render();
+}
+
+function toggleComments(id) {
+ const box = document.getElementById("comments-"+id);
+ box.style.display =
+ box.style.display === "block" ? "none" : "block";
+}
+
+function addComment(id) {
+ const input = document.getElementById("comment-"+id);
+ const text = input.value.trim();
+
+ if(!text) return;
+
+ const q = questions.find(q => q.id === id);
+ q.comments.push(text);
+
+ save();
+ render();
+
+ const box = document.getElementById("comments-"+id);
+ box.style.display = "block";
+}
+
+function addQuestion() {
+ const title = document.getElementById("newTitle").value.trim();
+ const description = document.getElementById("newDescription").value.trim();
+ const category = document.getElementById("newCategory").value;
+
+ if(!title) {
+  alert("اكتب السؤال أولاً");
+  return;
+ }
+
+ questions.unshift({
+  id:Date.now(),
+  category,
+  title,
+  description,
+  votes:0,
+  comments:[]
+ });
+
+ save();
+
+ document.getElementById("newTitle").value = "";
+ document.getElementById("newDescription").value = "";
+
+ currentFilter = "الكل";
+
+ document.querySelectorAll(".categories button")
+ .forEach(b => b.classList.remove("active"));
+
+ document.querySelector(".categories button")
+ .classList.add("active");
+
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+render();
+
+</script>
+
+</body>
+</html>
