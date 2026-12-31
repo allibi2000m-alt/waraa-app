@@ -452,5 +452,65 @@ box-shadow: 0 0 10px #a56cff66;
 <button onclick="window.waraaSupabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://allibi2000m-alt.github.io/waraa-app/'}})" style="display:block;margin:20px auto;padding:14px 25px;border-radius:12px;background:#7c4dff;color:white;border:0;font-size:16px;">
 متابعة باستخدام Google
 </button>
+<script>
+(function () {
+  const client = window.waraaSupabase;
+  if (!client) return;
+
+  function showNameScreen(session) {
+    if (!session || !session.user) return;
+    if (document.getElementById("waraa-name-setup")) return;
+
+    const panel = document.createElement("div");
+    panel.id = "waraa-name-setup";
+    panel.style.cssText = `
+      position:fixed;inset:0;z-index:99999;
+      background:#090b14;color:white;
+      display:flex;flex-direction:column;
+      justify-content:center;align-items:center;
+      padding:25px;text-align:center;
+      font-family:Arial;
+    `;
+
+    panel.innerHTML = `
+      <h2 style="color:#b99aff">أهلاً بك في وراء؟</h2>
+      <p>تحب يظهر اسمك إيه للناس؟</p>
+      <input id="waraa-display-name"
+        placeholder="اكتب اسمك"
+        style="padding:14px;border-radius:10px;
+        border:1px solid #b99aff;background:#101321;
+        color:white;width:90%;max-width:300px">
+      <button id="waraa-name-next"
+        style="margin-top:18px;padding:13px 30px;
+        border:0;border-radius:10px;
+        background:#b99aff;color:#090b14">
+        متابعة
+      </button>
+    `;
+
+    document.body.appendChild(panel);
+
+    document.getElementById("waraa-name-next").onclick = function () {
+      const name = document.getElementById("waraa-display-name").value.trim();
+      if (!name) {
+        alert("اكتب الاسم الأول");
+        return;
+      }
+      panel.innerHTML = `
+        <h2 style="color:#b99aff">أهلاً ${name}</h2>
+        <p>نورت وراء؟</p>
+      `;
+    };
+  }
+
+  client.auth.getSession().then(({ data }) => {
+    showNameScreen(data.session);
+  });
+
+  client.auth.onAuthStateChange((_event, session) => {
+    showNameScreen(session);
+  });
+})();
+</script>
 </body>
 </html>
